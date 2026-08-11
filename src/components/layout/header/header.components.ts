@@ -12,11 +12,11 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 export class HeaderComponent {
   protected readonly navItems = [
     { label: 'Home', href: '/#home' },
-    { label: 'About', href: '/#about' },
-    { label: 'Services', href: '/#services' },
+    { label: 'About', href: '/about' },
+    { label: 'Services', href: '/services' },
     { label: 'Equipment', href: '/equipment' },
-    { label: 'Projects', href: '/#projects' },
-    { label: 'Contact', href: '/#contact' },
+    { label: 'Projects', href: '/projects' },
+    { label: 'Contact', href: '/contact' },
   ];
 
   protected readonly isScrolled = signal(false);

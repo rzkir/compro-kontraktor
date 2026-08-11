@@ -1,0 +1,179 @@
+<div class="min-h-screen bg-[#f5f5f3] text-[#111111] selection:bg-[#f5b700] selection:text-black">
+  <app-header></app-header>
+
+  <main class="page-content">
+    <section class="bg-white px-8 pb-24 pt-48 lg:px-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal-on-scroll visible">
+          <span class="mb-6 block text-[10px] font-bold uppercase tracking-[0.3em] text-[#f5b700]">
+            Communication Hub
+          </span>
+          <h1 class="mb-10 text-6xl font-extrabold leading-[0.9] tracking-tighter lg:text-[100px]">
+            Get in<br />Touch.
+          </h1>
+          <p class="mb-24 max-w-2xl text-xl leading-relaxed text-[#6b6b6b]">
+            Our technical team and project consultants are ready to discuss your requirements.
+            Connect with us to drive your industrial project forward.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-24 lg:grid-cols-12">
+          <div class="reveal-on-scroll visible lg:col-span-7">
+            <form class="space-y-12" (submit)="onSubmit($event)">
+              <div class="grid grid-cols-1 gap-12 md:grid-cols-2">
+                <ui-input
+                  label="Full Name"
+                  fieldId="full-name"
+                  name="fullName"
+                  placeholder="John Doe"
+                />
+                <ui-input
+                  label="Email Address"
+                  fieldId="email"
+                  name="email"
+                  type="email"
+                  placeholder="john@company.com"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 gap-12 md:grid-cols-2">
+                <ui-input
+                  label="Company"
+                  fieldId="company"
+                  name="company"
+                  placeholder="Organization name"
+                />
+                <ui-input
+                  label="Phone Number"
+                  fieldId="phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="+62 ..."
+                />
+              </div>
+
+              <ui-select
+                label="Service Interest"
+                fieldId="service"
+                name="service"
+                [options]="serviceOptions"
+                [(value)]="selectedService"
+              />
+
+              <ui-textarea
+                label="Your Message"
+                fieldId="message"
+                name="message"
+                placeholder="Tell us about your project requirements..."
+              />
+
+              <button
+                type="submit"
+                class="group flex items-center gap-4 bg-[#111111] px-12 py-6 text-sm font-extrabold uppercase tracking-widest text-white transition-all hover:bg-[#f5b700] hover:text-black"
+              >
+                Send Message
+                <mat-icon class="transition-transform group-hover:translate-x-2">arrow_forward</mat-icon>
+              </button>
+            </form>
+          </div>
+
+          <div class="reveal-on-scroll visible lg:col-span-5">
+            <div class="h-full border border-black/5 bg-[#f5f5f3] p-12 lg:p-16">
+              <div class="mb-16">
+                <h3 class="mb-10 border-b border-black/10 pb-4 text-xs font-bold uppercase tracking-[0.2em]">
+                  Headquarters
+                </h3>
+                <div class="space-y-8">
+                  @for (detail of headquarters; track detail.label) {
+                    <div class="flex gap-6">
+                      <mat-icon class="!text-2xl text-[#f5b700]">{{ detail.icon }}</mat-icon>
+                      <div>
+                        <span class="mb-1 block text-sm font-bold uppercase tracking-tight">{{
+                          detail.label
+                        }}</span>
+                        @for (line of detail.lines; track line) {
+                          <p class="text-sm leading-relaxed text-[#6b6b6b]">{{ line }}</p>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div>
+                <h3 class="mb-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#6b6b6b]">
+                  Connect
+                </h3>
+                <div class="flex gap-4">
+                  @for (social of socialLinks; track social.label) {
+                    <a
+                      [href]="social.href"
+                      [attr.aria-label]="social.label"
+                      class="flex h-12 w-12 items-center justify-center border border-black/10 transition-colors hover:border-[#f5b700] hover:bg-[#f5b700]"
+                    >
+                      <mat-icon>{{ social.icon }}</mat-icon>
+                    </a>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden bg-[#111111] px-8 py-24 lg:px-24">
+      <div class="relative z-10 mx-auto max-w-7xl">
+        <span class="mb-12 block text-[10px] font-bold uppercase tracking-[0.3em] text-[#f5b700]">
+          Regional Nodes
+        </span>
+
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+          @for (office of regionalOffices; track office.name) {
+            <div
+              class="location-card group border border-white/10 bg-white/5 p-10 transition-all duration-500 hover:border-[#f5b700]"
+            >
+              <h3 class="mb-6 text-xl font-bold uppercase tracking-tight text-white">
+                {{ office.name }}
+              </h3>
+              <div class="mb-8 space-y-4">
+                <p class="text-xs uppercase leading-relaxed tracking-widest text-white/40">
+                  {{ office.address }}
+                </p>
+                <p class="text-xs text-white/40">{{ office.phone }}</p>
+              </div>
+              <div class="mt-auto flex items-center justify-between">
+                <span class="text-[9px] font-bold uppercase tracking-widest text-[#f5b700]">{{
+                  office.tag
+                }}</span>
+                <mat-icon class="location-arrow text-white transition-all duration-300"
+                  >north_east</mat-icon
+                >
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="pointer-events-none absolute -right-20 top-0 text-white opacity-[0.03]">
+        <h2 class="text-[400px] font-black leading-none">TITAN</h2>
+      </div>
+    </section>
+
+    <section class="relative h-[500px] border-y border-black/5 grayscale">
+      <iframe
+        [src]="mapEmbedUrl"
+        width="100%"
+        height="100%"
+        style="border: 0"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="opacity-80"
+        title="Titan Heavy headquarters map"
+      ></iframe>
+    </section>
+  </main>
+
+  <app-footer></app-footer>
+</div>

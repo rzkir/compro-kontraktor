@@ -1,0 +1,16 @@
+<div class="ui-field">
+  @if (label) {
+    <label [for]="fieldId" class="ui-field-label">{{ label }}</label>
+  }
+  <select
+    [id]="fieldId"
+    [name]="name"
+    [class]="computedClass"
+    [value]="value()"
+    (change)="value.set($any($event.target).value)"
+  >
+    @for (option of options; track option) {
+      <option [value]="option">{{ option }}</option>
+    }
+  </select>
+</div>

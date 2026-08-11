@@ -1,0 +1,14 @@
+<div class="ui-field">
+  @if (label) {
+    <label [for]="fieldId" class="ui-field-label">{{ label }}</label>
+  }
+  <textarea
+    [id]="fieldId"
+    [name]="name"
+    [rows]="rows"
+    [placeholder]="placeholder"
+    [class]="computedClass"
+    [value]="value()"
+    (input)="value.set($any($event.target).value)"
+  ></textarea>
+</div>

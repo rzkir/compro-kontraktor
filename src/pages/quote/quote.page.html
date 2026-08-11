@@ -1,0 +1,127 @@
+<div class="flex min-h-screen flex-col bg-[#f5f5f3] text-[#111111] selection:bg-[#f5b700] selection:text-black">
+  <app-header></app-header>
+
+  <main class="page-content flex-1 pb-24 pt-32">
+    <div class="mx-auto max-w-4xl px-8 lg:px-0">
+      <div class="reveal-on-scroll visible mb-16">
+        <a
+          routerLink="/"
+          class="mb-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#6b6b6b] transition-colors hover:text-[#111111]"
+        >
+          <mat-icon class="!text-base">arrow_back</mat-icon>
+          Back to Home
+        </a>
+        <span class="mb-4 block text-[10px] font-bold uppercase tracking-[0.3em] text-[#f5b700]">
+          Get a Proposal
+        </span>
+        <h1 class="mb-6 text-5xl font-extrabold tracking-tighter lg:text-7xl">Request a Quote</h1>
+        <p class="max-w-xl text-lg leading-relaxed text-[#6b6b6b]">
+          Fill out the form below to receive a detailed technical proposal and pricing for your
+          project needs.
+        </p>
+      </div>
+
+      <form class="reveal-on-scroll visible" (submit)="onSubmit($event)">
+        <div class="grid grid-cols-1 gap-y-16 md:grid-cols-2 md:gap-x-12">
+          <div class="col-span-full mb-4 border-b border-black/5 pb-4">
+            <h2 class="text-xs font-bold uppercase tracking-[0.2em]">01. Contact Details</h2>
+          </div>
+
+          <ui-input
+            label="Full Name"
+            fieldId="quote-full-name"
+            name="fullName"
+            placeholder="John Doe"
+            [extraClass]="fieldClass"
+            [(value)]="fullName"
+          />
+          <ui-input
+            label="Company Name"
+            fieldId="quote-company"
+            name="companyName"
+            placeholder="Enter your company"
+            [extraClass]="fieldClass"
+            [(value)]="companyName"
+          />
+          <ui-input
+            label="Email Address"
+            fieldId="quote-email"
+            name="email"
+            type="email"
+            placeholder="email@company.com"
+            [extraClass]="fieldClass"
+            [(value)]="email"
+          />
+          <ui-input
+            label="Phone Number"
+            fieldId="quote-phone"
+            name="phone"
+            type="tel"
+            placeholder="+62 ..."
+            [extraClass]="fieldClass"
+            [(value)]="phone"
+          />
+
+          <div class="col-span-full mb-4 mt-8 border-b border-black/5 pb-4">
+            <h2 class="text-xs font-bold uppercase tracking-[0.2em]">02. Project & Equipment</h2>
+          </div>
+
+          <ui-select
+            label="Project Type"
+            fieldId="quote-project-type"
+            name="projectType"
+            [options]="projectTypeOptions"
+            [extraClass]="fieldClass"
+            [(value)]="projectType"
+          />
+          <ui-select
+            label="Project Timeline"
+            fieldId="quote-timeline"
+            name="projectTimeline"
+            [options]="projectTimelineOptions"
+            [extraClass]="fieldClass"
+            [(value)]="projectTimeline"
+          />
+
+          <div class="col-span-full">
+            <ui-input
+              label="Equipment Needed"
+              fieldId="quote-equipment"
+              name="equipmentNeeded"
+              placeholder="e.g. 2x Excavators CAT 320D, 1x Bulldozer"
+              [extraClass]="fieldClass"
+              [(value)]="equipmentNeeded"
+            />
+          </div>
+
+          <div class="col-span-full">
+            <ui-textarea
+              label="Project Description & Requirements"
+              fieldId="quote-description"
+              name="projectDescription"
+              placeholder="Tell us about your project site and specific needs..."
+              [extraClass]="fieldClass"
+              [(value)]="projectDescription"
+            />
+          </div>
+
+          <div class="col-span-full pt-12">
+            <button
+              type="submit"
+              class="group flex w-full items-center justify-center gap-4 bg-[#111111] px-16 py-6 text-sm font-extrabold uppercase tracking-[0.2em] text-white transition-all hover:bg-[#f5b700] hover:text-black lg:w-auto"
+            >
+              Submit Quote Request
+              <mat-icon class="transition-transform group-hover:translate-x-2">arrow_forward</mat-icon>
+            </button>
+            <p class="mt-6 text-[10px] uppercase leading-relaxed tracking-widest text-[#6b6b6b]">
+              By submitting, you agree to our processing of your information for the purpose of
+              generating a technical quote.
+            </p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

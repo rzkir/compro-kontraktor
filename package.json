@@ -7,7 +7,9 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:kontuktor": "node dist/kontuktor/server/server.mjs"
+    "serve:ssr:kontuktor": "node dist/kontuktor/server/server.mjs",
+    "deploy": "npm run build && wrangler pages deploy dist/kontuktor/browser --project-name=compro-kontraktor",
+    "setup:dns": "node scripts/setup-dns.mjs"
   },
   "private": true,
   "packageManager": "npm@12.0.1",
@@ -39,6 +41,7 @@
     "prettier": "^3.8.1",
     "tailwindcss": "^4.1.12",
     "typescript": "~6.0.2",
-    "vitest": "^4.0.8"
+    "vitest": "^4.0.8",
+    "wrangler": "^4.120.1"
   }
 }

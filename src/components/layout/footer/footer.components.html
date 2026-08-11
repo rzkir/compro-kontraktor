@@ -23,8 +23,8 @@
     <div>
       <p class="mb-4 text-[0.72rem] font-extrabold uppercase tracking-[0.22em] text-[#111111]">Company</p>
       <div class="grid gap-3">
-        @for (item of companyLinks; track item) {
-          <a class="text-[#6b6b6b] no-underline" href="/#about">{{ item }}</a>
+        @for (item of companyLinks; track item.label) {
+          <a class="text-[#6b6b6b] no-underline" [href]="item.href">{{ item.label }}</a>
         }
       </div>
     </div>
@@ -32,8 +32,8 @@
     <div>
       <p class="mb-4 text-[0.72rem] font-extrabold uppercase tracking-[0.22em] text-[#111111]">Services</p>
       <div class="grid gap-3">
-        @for (item of serviceLinks; track item) {
-          <a class="text-[#6b6b6b] no-underline" href="/#services">{{ item }}</a>
+        @for (item of serviceLinks; track item.label) {
+          <a class="text-[#6b6b6b] no-underline" [href]="item.href">{{ item.label }}</a>
         }
       </div>
     </div>

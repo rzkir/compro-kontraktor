@@ -10,12 +10,17 @@ import { MatIconModule } from '@angular/material/icon';
   encapsulation: ViewEncapsulation.None,
 })
 export class FooterComponent {
-  protected readonly companyLinks = ['About Us', 'Projects', 'Equipment List', 'Careers'];
+  protected readonly companyLinks = [
+    { label: 'About Us', href: '/about' },
+    { label: 'Projects', href: '/projects' },
+    { label: 'Equipment List', href: '/equipment' },
+    { label: 'Careers', href: '/#careers' },
+  ];
   protected readonly serviceLinks = [
-    'Equipment Rental',
-    'Construction',
-    'Earthmoving',
-    'Mining Support',
+    { label: 'Equipment Rental', href: '/services' },
+    { label: 'Construction', href: '/services' },
+    { label: 'Earthmoving', href: '/services' },
+    { label: 'Mining Support', href: '/services' },
   ];
   protected readonly socialLinks = [
     { label: 'LinkedIn', icon: 'business', href: '#' },

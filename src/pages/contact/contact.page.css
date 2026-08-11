@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  font-family: "Inter", "Roboto", sans-serif;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+.page-content {
+  view-transition-name: main-content;
+}
+
+::view-transition-old(main-content) {
+  animation: main-fade-out 220ms ease-out both;
+}
+
+::view-transition-new(main-content) {
+  animation: main-fade-in 260ms ease-in both;
+}
+
+@keyframes main-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes main-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Roboto", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.location-card:hover .location-arrow {
+  transform: translate(5px, -5px);
+  color: #f5b700;
+}

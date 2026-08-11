@@ -29,7 +29,10 @@
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": []
+              "allowedHosts": [
+                "kontraktor.rizkiramadhan.biz.id",
+                "compro-kontraktor.pages.dev"
+              ]
             },
             "ssr": {
               "entry": "src/server.ts"

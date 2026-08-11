@@ -1,0 +1,106 @@
+<div class="min-h-screen bg-[#f5f5f3] text-[#111111] selection:bg-[#f5b700] selection:text-black">
+  <app-header></app-header>
+
+  <main class="page-content">
+    <section class="bg-white px-8 pb-24 pt-48 text-center lg:px-24">
+      <div class="mx-auto max-w-4xl">
+        <span class="mb-6 block text-[10px] font-bold uppercase tracking-[0.3em] text-[#f5b700]">
+          Our Portfolio
+        </span>
+        <h1 class="mb-10 text-6xl font-extrabold leading-[0.9] tracking-tighter lg:text-[80px]">
+          Built for Projects<br />That Matter.
+        </h1>
+        <p class="mx-auto mb-16 max-w-2xl text-xl leading-relaxed text-[#6b6b6b]">
+          From massive earthmoving projects to critical urban infrastructure, our portfolio reflects
+          our commitment to strength, precision, and operational reliability.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          @for (filter of filters; track filter) {
+            <button
+              type="button"
+              class="filter-tab border border-black/10 px-8 py-3 text-[10px] font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:border-[#f5b700]"
+              [class.active]="activeFilter() === filter"
+              (click)="setFilter(filter)"
+            >
+              {{ filter }}
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="px-8 py-24 lg:px-24">
+      <div class="mx-auto grid max-w-7xl grid-cols-12 gap-8">
+        @for (project of filteredPortfolio(); track project.title) {
+          <div
+            [class]="
+              'project-card reveal-on-scroll group relative overflow-hidden bg-black ' +
+              project.colSpan +
+              ' ' +
+              project.height
+            "
+          >
+            <img
+              [src]="project.image"
+              [alt]="project.title"
+              class="h-full w-full object-cover opacity-80 transition-transform duration-[2s]"
+            />
+            <div
+              [class]="
+                'project-overlay absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black via-black/20 to-transparent opacity-90 transition-opacity duration-500 ' +
+                project.padding
+              "
+            >
+              <span class="mb-3 text-[10px] font-bold uppercase tracking-widest text-[#f5b700]">
+                {{ project.category }}
+              </span>
+              <h3
+                [class]="
+                  project.titleClass + ' font-extrabold tracking-tighter text-white'
+                "
+              >
+                {{ project.title }}
+              </h3>
+              <p [class]="project.metaClass + ' mt-3 text-white/60'">
+                {{ project.location }} · {{ project.year }}
+              </p>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="relative flex items-center justify-center overflow-hidden px-8 py-40">
+      <img
+        src="https://images.unsplash.com/photo-1590487988256-9ed24133863e?auto=format&fit=crop&q=80&w=2000"
+        alt="Construction site background"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/80"></div>
+
+      <div class="relative z-10 max-w-4xl text-center">
+        <h2
+          class="mb-10 text-5xl font-black uppercase leading-none tracking-tighter text-white lg:text-7xl"
+        >
+          Ready to see what<br />we can build?
+        </h2>
+        <p class="mx-auto mb-16 max-w-2xl text-lg text-white/60 lg:text-xl">
+          Connect with our team today and receive a detailed technical proposal tailored to your
+          specific project needs.
+        </p>
+        <ui-button
+          tone="yellow"
+          variant="flat"
+          href="/#contact"
+          extraClass="!px-12 !py-6 !text-sm !font-extrabold !tracking-widest hover:!bg-white group"
+        >
+          Request a Quote
+          <mat-icon class="transition-transform group-hover:translate-x-2">arrow_forward</mat-icon>
+        </ui-button>
+      </div>
+    </section>
+  </main>
+
+  <app-footer></app-footer>
+</div>
