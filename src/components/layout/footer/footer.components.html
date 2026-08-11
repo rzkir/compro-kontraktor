@@ -1,7 +1,7 @@
 <footer class="mx-auto w-[min(1200px,calc(100vw-1.5rem))] py-8 lg:w-[min(1200px,calc(100vw-3rem))] lg:py-12" id="contact">
   <div class="grid grid-cols-1 gap-8 pb-8 lg:grid-cols-[1.2fr_repeat(3,minmax(0,1fr))]">
     <div class="grid gap-5">
-      <a class="inline-flex items-center gap-3 no-underline text-inherit" href="#home" aria-label="Titan Heavy home">
+      <a class="inline-flex items-center gap-3 no-underline text-inherit" href="/#home" aria-label="Titan Heavy home">
         <span class="relative inline-block h-8 w-8 bg-[#111111] after:absolute after:inset-2 after:bg-[#f5b700]" aria-hidden="true"></span>
         <span class="font-['Plus_Jakarta_Sans'] text-xl font-extrabold uppercase tracking-[-0.04em]">Titan<span class="text-[#f5b700]">Heavy</span></span>
       </a>
@@ -24,7 +24,7 @@
       <p class="mb-4 text-[0.72rem] font-extrabold uppercase tracking-[0.22em] text-[#111111]">Company</p>
       <div class="grid gap-3">
         @for (item of companyLinks; track item) {
-          <a class="text-[#6b6b6b] no-underline" href="#">{{ item }}</a>
+          <a class="text-[#6b6b6b] no-underline" href="/#about">{{ item }}</a>
         }
       </div>
     </div>
@@ -33,7 +33,7 @@
       <p class="mb-4 text-[0.72rem] font-extrabold uppercase tracking-[0.22em] text-[#111111]">Services</p>
       <div class="grid gap-3">
         @for (item of serviceLinks; track item) {
-          <a class="text-[#6b6b6b] no-underline" href="#services">{{ item }}</a>
+          <a class="text-[#6b6b6b] no-underline" href="/#services">{{ item }}</a>
         }
       </div>
     </div>

@@ -1,0 +1,73 @@
+:host {
+  display: block;
+  font-family: "Inter", "Roboto", sans-serif;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+.page-content {
+  view-transition-name: main-content;
+}
+
+::view-transition-old(main-content) {
+  animation: main-fade-out 220ms ease-out both;
+}
+
+::view-transition-new(main-content) {
+  animation: main-fade-in 260ms ease-in both;
+}
+
+@keyframes main-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes main-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:host ::ng-deep .mdc-evolution-chip__text-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Roboto", sans-serif;
+  letter-spacing: -0.04em;
+}
+
+h1 {
+  max-width: 11ch;
+  font-size: clamp(3rem, 8vw, 6.6rem);
+  line-height: 0.92;
+}
+
+h2 {
+  max-width: 14ch;
+  font-size: clamp(2.2rem, 4vw, 4.5rem);
+  line-height: 0.98;
+}
+
+h3 {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}

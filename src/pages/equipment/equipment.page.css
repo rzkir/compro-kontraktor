@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+
+.equipment-card:hover img {
+  transform: scale(1.06);
+}
+
+.equipment-card:hover ui-button a,
+.equipment-card:hover ui-button button {
+  border-color: #f5b700 !important;
+  background: #f5b700 !important;
+  color: #111111 !important;
+}

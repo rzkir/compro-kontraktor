@@ -1,0 +1,111 @@
+<div class="min-h-screen bg-[#f5f5f3] text-[#111111]">
+  <app-header></app-header>
+
+  <main>
+    <section class="bg-[#111111] px-6 pb-16 pt-28 text-white lg:px-12 lg:pt-36">
+      <div class="mx-auto w-full max-w-[1200px]">
+        <span class="mb-4 block text-[0.68rem] font-extrabold uppercase tracking-[0.3em] text-[#f5b700]">
+          Inventory Catalog
+        </span>
+        <h1 class="max-w-[14ch] text-5xl font-extrabold tracking-[-0.04em] lg:text-7xl">
+          Modern equipment. Built for heavy work.
+        </h1>
+
+        <div class="mt-10 flex flex-wrap gap-3">
+          @for (filter of filters; track filter) {
+            <a
+              [class]="
+                'inline-flex cursor-pointer items-center justify-center rounded-none border px-5 py-3 text-[0.68rem] font-bold uppercase tracking-[0.16em] transition-all duration-200 ' +
+                (activeFilter() === filter
+                  ? 'border-[#f5b700] bg-[#f5b700] text-[#111111]'
+                  : 'border-white/20 bg-transparent text-white')
+              "
+              (click)="setFilter(filter)"
+            >
+              {{ filter }}
+            </a>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="px-6 py-16 lg:px-12 lg:py-20">
+      <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+        @for (item of filteredCatalog(); track item.name) {
+          <ui-card appearance="outlined" extraClass="equipment-card flex flex-col p-5 shadow-sm">
+            <div class="relative mb-6 aspect-[4/5] overflow-hidden">
+              <img
+                class="h-full w-full object-cover transition-transform duration-700"
+                [src]="item.image"
+                [alt]="item.name"
+              />
+              <span class="absolute left-4 top-4 bg-[#f5b700] px-3 py-1 text-[0.62rem] font-black uppercase tracking-[0.16em] text-[#111111]">
+                {{ item.status }}
+              </span>
+            </div>
+
+            <div class="mb-4 flex items-start justify-between gap-4">
+              <div>
+                <span class="block text-[0.64rem] font-extrabold uppercase tracking-[0.22em] text-[#6b6b6b]">
+                  {{ item.category }}
+                </span>
+                <h2 class="mt-2 text-2xl font-extrabold tracking-[-0.03em]">{{ item.name }}</h2>
+              </div>
+              <div class="text-right">
+                <span class="block text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-[#6b6b6b]">
+                  Starting at
+                </span>
+                <strong class="text-lg">{{ item.pricePerDay }}</strong>
+              </div>
+            </div>
+
+            <div class="mb-6 grid flex-1 grid-cols-2 gap-3 border-y border-black/10 py-5">
+              @for (spec of item.specs; track spec) {
+                <div class="flex items-center gap-2">
+                  <mat-icon class="!h-4 !w-4 !text-base text-[#f5b700]">check_circle</mat-icon>
+                  <span class="text-[0.72rem] font-bold uppercase tracking-[0.08em]">{{ spec }}</span>
+                </div>
+              }
+            </div>
+
+            <ui-button
+              variant="stroked"
+              tone="dark"
+              routerLink="/equipment"
+              extraClass="w-full !border-black !py-5 !text-[0.68rem] !font-black !tracking-[0.2em]"
+            >
+              View Details
+              <mat-icon>arrow_forward</mat-icon>
+            </ui-button>
+          </ui-card>
+        }
+      </div>
+    </section>
+
+    <section class="bg-[#111111] px-6 py-16 text-white lg:px-12 lg:py-20">
+      <div class="mx-auto flex w-full max-w-[1200px] flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+        <div class="max-w-[54ch]">
+          <h2 class="text-4xl font-extrabold tracking-[-0.04em] lg:text-5xl">
+            Can't find the right machine?
+          </h2>
+          <p class="mt-4 text-white/70">
+            Our inventory is constantly expanding. Contact our specialists for custom sourcing and
+            fleet advisory services tailored to your project.
+          </p>
+        </div>
+
+        <ui-button
+          tone="yellow"
+          variant="flat"
+          href="/#contact"
+          extraClass="!px-8 !py-6"
+        >
+          Talk to an Expert
+          <mat-icon>arrow_forward</mat-icon>
+        </ui-button>
+      </div>
+    </section>
+  </main>
+
+  <app-footer></app-footer>
+</div>
