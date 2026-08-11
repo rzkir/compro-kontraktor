@@ -7,11 +7,13 @@ import { ProjectsPageComponent } from '../pages/projects/projects.page';
 import { QuoteConfirmationPageComponent } from '../pages/quote/quote-confirmation.page';
 import { QuotePageComponent } from '../pages/quote/quote.page';
 import { ServicesPageComponent } from '../pages/services/services.page';
+import { ServiceDetailPageComponent } from '../pages/services/service-detail.page';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
   { path: 'about', component: AboutPageComponent },
   { path: 'services', component: ServicesPageComponent },
+  { path: 'services/:slug', component: ServiceDetailPageComponent },
   { path: 'equipment', component: EquipmentPageComponent },
   { path: 'projects', component: ProjectsPageComponent },
   { path: 'contact', component: ContactPageComponent },

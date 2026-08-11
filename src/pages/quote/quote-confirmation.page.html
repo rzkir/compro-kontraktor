@@ -6,12 +6,14 @@
       <section class="bg-[#111111] px-8 pb-24 pt-40 text-white lg:px-24">
         <div class="mx-auto flex max-w-7xl flex-col items-center text-center">
           <div class="mb-8 flex h-20 w-20 items-center justify-center bg-[#f5b700]">
-            <mat-icon class="!text-4xl text-black">check</mat-icon>
+            <mat-icon class="text-4xl! text-black">check</mat-icon>
           </div>
           <span class="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-[#f5b700]">
             Request Received
           </span>
-          <h1 class="mb-6 text-5xl font-extrabold tracking-tighter lg:text-7xl">Quote Confirmed.</h1>
+          <h1 class="mb-6 text-5xl font-extrabold tracking-tighter lg:text-7xl">
+            Quote Confirmed.
+          </h1>
           <p class="mb-12 max-w-2xl text-lg text-white/60">
             Your request for heavy equipment solutions has been successfully submitted. Our team
             will review your project details and contact you within 24 hours.
@@ -20,7 +22,9 @@
             <span class="mb-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
               Reference Number
             </span>
-            <span class="font-mono text-2xl font-bold text-[#f5b700]">{{ quote.referenceNumber }}</span>
+            <span class="font-mono text-2xl font-bold text-[#f5b700]">{{
+              quote.referenceNumber
+            }}</span>
           </div>
         </div>
       </section>
@@ -29,13 +33,19 @@
         <div class="mx-auto max-w-7xl">
           <div class="grid grid-cols-1 gap-16 lg:grid-cols-12">
             <div class="lg:col-span-8">
-              <h2 class="mb-10 text-3xl font-extrabold uppercase tracking-tighter">Quote Summary</h2>
+              <h2 class="mb-10 text-3xl font-extrabold uppercase tracking-tighter">
+                Quote Summary
+              </h2>
 
               <div class="mb-8 border border-black/5 bg-white p-8 lg:p-12">
                 <div class="mb-8 flex items-start justify-between border-b border-black/5 pb-8">
                   <div class="flex gap-6">
                     <div class="h-24 w-24 overflow-hidden bg-[#f5f5f3]">
-                      <img [src]="equipmentImage" alt="Equipment" class="h-full w-full object-cover" />
+                      <img
+                        [src]="equipmentImage"
+                        alt="Equipment"
+                        class="h-full w-full object-cover"
+                      />
                     </div>
                     <div>
                       <span class="mb-1 block text-[10px] font-bold uppercase text-[#6b6b6b]">
@@ -65,14 +75,18 @@
                 </div>
 
                 <div class="flex items-center justify-between bg-[#111111] p-6 text-white">
-                  <span class="text-xs font-bold uppercase tracking-widest">Estimated Total Price</span>
+                  <span class="text-xs font-bold uppercase tracking-widest"
+                    >Estimated Total Price</span
+                  >
                   <span class="text-3xl font-extrabold text-[#f5b700]">$7,500.00</span>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
                 <div class="border border-black/5 bg-white p-8">
-                  <h4 class="mb-6 border-b border-black/5 pb-4 text-xs font-bold uppercase tracking-widest">
+                  <h4
+                    class="mb-6 border-b border-black/5 pb-4 text-xs font-bold uppercase tracking-widest"
+                  >
                     Client Details
                   </h4>
                   <div class="space-y-4">
@@ -83,7 +97,9 @@
                       <span class="font-medium">{{ quote.fullName }}</span>
                     </div>
                     <div>
-                      <span class="block text-[10px] font-bold uppercase text-[#6b6b6b]">Company</span>
+                      <span class="block text-[10px] font-bold uppercase text-[#6b6b6b]"
+                        >Company</span
+                      >
                       <span class="font-medium">{{ quote.companyName }}</span>
                     </div>
                     <div>
@@ -96,13 +112,15 @@
                 </div>
 
                 <div class="border border-black/5 bg-white p-8">
-                  <h4 class="mb-6 border-b border-black/5 pb-4 text-xs font-bold uppercase tracking-widest">
+                  <h4
+                    class="mb-6 border-b border-black/5 pb-4 text-xs font-bold uppercase tracking-widest"
+                  >
                     Technical Specifications
                   </h4>
                   <div class="space-y-4">
                     @for (spec of specifications; track spec) {
                       <div class="flex items-center gap-2">
-                        <mat-icon class="!text-base text-[#f5b700]">check_circle</mat-icon>
+                        <mat-icon class="text-base! text-[#f5b700]">check_circle</mat-icon>
                         <span class="text-sm">{{ spec }}</span>
                       </div>
                     }
@@ -114,7 +132,9 @@
             <div class="lg:col-span-4">
               <div class="sticky top-32">
                 <div class="mb-8 bg-[#f5b700] p-8">
-                  <h3 class="mb-6 text-2xl font-extrabold uppercase tracking-tighter">Next Steps</h3>
+                  <h3 class="mb-6 text-2xl font-extrabold uppercase tracking-tighter">
+                    Next Steps
+                  </h3>
                   <div class="space-y-8">
                     @for (step of nextSteps; track step.number) {
                       <div class="flex gap-4">

@@ -8,6 +8,7 @@ import { CardComponent } from '../../components/ui/card/card.components';
 import { ButtonComponent } from '../../components/ui/button/button.components';
 import { FooterComponent } from '../../components/layout/footer/footer.components';
 import { HeaderComponent } from '../../components/layout/header/header.components';
+import { getServiceListItems } from '../services/services.data';
 
 @Component({
   selector: 'app-home-page',
@@ -34,28 +35,7 @@ export class HomePageComponent {
     { value: '30+', label: 'Professional Team Members' },
   ];
 
-  protected readonly services = [
-    {
-      number: '01',
-      title: 'Heavy Equipment Rental',
-      description: 'Excavators, bulldozers, dump trucks, and support units ready for demanding site work.',
-    },
-    {
-      number: '02',
-      title: 'Construction Services',
-      description: 'Reliable civil works execution backed by disciplined project supervision and modern machinery.',
-    },
-    {
-      number: '03',
-      title: 'Earthmoving & Excavation',
-      description: 'Cut, fill, site preparation, and excavation packages delivered with productivity and safety in mind.',
-    },
-    {
-      number: '04',
-      title: 'Land Clearing',
-      description: 'Fast land opening and terrain preparation for industrial, infrastructure, and mining projects.',
-    },
-  ];
+  protected readonly services = getServiceListItems().slice(0, 4);
 
   protected readonly equipment = [
     {

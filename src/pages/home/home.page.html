@@ -12,25 +12,16 @@
           >Heavy Equipment & Construction</span
         >
         <h1>Powering heavy work with reliable equipment and precision execution.</h1>
-        <p class="mt-6 max-w-[34rem] text-[1.05rem] leading-7 text-[#6b6b6b]">
+        <p class="mt-6 max-w-136 text-[1.05rem] leading-7 text-[#6b6b6b]">
           Titan Heavy supports industrial, infrastructure, and mining projects with modern
           machinery, experienced operators, and disciplined on-site delivery.
         </p>
 
         <div class="mt-8 flex flex-wrap gap-4">
-          <ui-button
-            tone="dark"
-            variant="flat"
-            href="/services"
-            extraClass="!px-6"
+          <ui-button tone="dark" variant="flat" href="/services" extraClass="!px-6"
             >Our Services</ui-button
           >
-          <ui-button
-            tone="ghost"
-            variant="stroked"
-            href="/#contact"
-            extraClass="!px-0"
-          >
+          <ui-button tone="ghost" variant="stroked" href="/#contact" extraClass="!px-0">
             Contact Us
             <mat-icon>arrow_forward</mat-icon>
           </ui-button>
@@ -51,7 +42,7 @@
         </div>
       </div>
 
-      <div class="overflow-hidden min-h-[35rem]">
+      <div class="overflow-hidden min-h-140">
         <img
           class="block h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
           src="https://images.pexels.com/photos/29281411/pexels-photo-29281411.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1800"
@@ -117,7 +108,7 @@
 
             <a
               mat-button
-              class="!justify-start !pl-0 !text-xs !font-bold !uppercase !tracking-[0.16em] !text-[#111111]"
+              class="justify-start! pl-0! text-xs! font-bold! uppercase! tracking-[0.16em]! text-[#111111]!"
               href="#projects"
             >
               Learn About Our Work
@@ -139,9 +130,10 @@
         </div>
 
         <div class="border-t border-black/10">
-          @for (service of services; track service.number) {
-            <article
-              class="flex gap-6 justify-between border-b border-black/10 py-8 transition-all hover:px-4"
+          @for (service of services; track service.slug) {
+            <a
+              [routerLink]="['/services', service.slug]"
+              class="flex gap-6 justify-between border-b border-black/10 py-8 text-inherit no-underline transition-all hover:px-4"
             >
               <div class="flex gap-6 lg:gap-8">
                 <span
@@ -150,18 +142,23 @@
                 >
                 <div>
                   <h3>{{ service.title }}</h3>
-                  <p class="mt-2 max-w-[44rem] leading-7 text-[#6b6b6b]">
+                  <p class="mt-2 max-w-176 leading-7 text-[#6b6b6b]">
                     {{ service.description }}
                   </p>
                 </div>
               </div>
               <mat-icon>north_east</mat-icon>
-            </article>
+            </a>
           }
         </div>
 
         <div class="mt-10">
-          <ui-button variant="stroked" tone="dark" routerLink="/services" extraClass="!border-black/20">
+          <ui-button
+            variant="stroked"
+            tone="dark"
+            routerLink="/services"
+            extraClass="!border-black/20"
+          >
             View All Services
             <mat-icon>arrow_forward</mat-icon>
           </ui-button>
@@ -193,12 +190,8 @@
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
           @for (item of equipment; track item.name) {
             <ui-card appearance="outlined">
-              <div class="aspect-[4/3] w-full overflow-hidden">
-                <img
-                  [src]="item.image"
-                  [alt]="item.name"
-                  class="h-full w-full object-cover"
-                />
+              <div class="aspect-4/3 w-full overflow-hidden">
+                <img [src]="item.image" [alt]="item.name" class="h-full w-full object-cover" />
               </div>
               <div class="p-5">
                 <span
@@ -250,7 +243,7 @@
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
           @for (project of projects; track project.title) {
             <article
-              class="relative overflow-hidden min-h-[25rem] lg:col-span-4"
+              class="relative overflow-hidden min-h-100 lg:col-span-4"
               [class.lg:col-span-8]="project.featured"
             >
               <img
@@ -259,7 +252,7 @@
                 [alt]="project.title"
               />
               <div
-                class="absolute inset-0 flex flex-col justify-end bg-gradient-to-b from-transparent via-black/20 to-black/80 p-8 text-white"
+                class="absolute inset-0 flex flex-col justify-end bg-linear-to-b from-transparent via-black/20 to-black/80 p-8 text-white"
               >
                 <span class="text-[0.72rem] font-bold uppercase tracking-[0.2em] text-white/80">{{
                   project.type
@@ -307,16 +300,11 @@
           >Let's Build Something Great</span
         >
         <h2>Tell us your project scope and we will match the right equipment and field team.</h2>
-        <p class="mt-4 max-w-[40rem] leading-7 text-white/70">
+        <p class="mt-4 max-w-160 leading-7 text-white/70">
           From site preparation to heavy hauling support, Titan Heavy is ready to mobilize quickly
           and execute safely.
         </p>
-        <ui-button
-          tone="dark"
-          variant="flat"
-          href="/#contact"
-          extraClass="!mt-8 !px-6"
-        >
+        <ui-button tone="dark" variant="flat" href="/#contact" extraClass="!mt-8 !px-6">
           Request a Quote
           <mat-icon>arrow_forward</mat-icon>
         </ui-button>

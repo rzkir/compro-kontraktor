@@ -4,16 +4,25 @@
   [class.bg-white/90]="isScrolled()"
   [class.shadow-[0_12px_32px_rgba(17,17,17,0.08)]]="isScrolled()"
 >
-  <a class="inline-flex items-center gap-3 no-underline text-inherit" href="/#home" aria-label="Titan Heavy home">
-    <span class="relative inline-block h-8 w-8 bg-[#111111] after:absolute after:inset-2 after:bg-[#f5b700]" aria-hidden="true"></span>
-    <span class="font-['Plus_Jakarta_Sans'] text-xl font-extrabold uppercase tracking-[-0.04em]">Titan<span class="text-[#f5b700]">Heavy</span></span>
+  <a
+    class="inline-flex items-center gap-3 no-underline text-inherit"
+    href="/#home"
+    aria-label="Titan Heavy home"
+  >
+    <span
+      class="relative inline-block h-8 w-8 bg-[#111111] after:absolute after:inset-2 after:bg-[#f5b700]"
+      aria-hidden="true"
+    ></span>
+    <span class="font-['Plus_Jakarta_Sans'] text-xl font-extrabold uppercase tracking-[-0.04em]"
+      >Titan<span class="text-[#f5b700]">Heavy</span></span
+    >
   </a>
 
   <nav class="mx-auto hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
     @for (item of navItems; track item.label) {
       <a
         mat-button
-        class="!rounded-none !text-xs !font-bold !uppercase !tracking-[0.16em] !text-[#111111]"
+        class="rounded-none! text-xs! font-bold! uppercase! tracking-[0.16em]! text-[#111111]!"
         [href]="item.href"
       >
         {{ item.label }}
@@ -23,7 +32,7 @@
 
   <a
     mat-flat-button
-    class="!rounded-none !bg-[#111111] !px-6 !text-xs !font-bold !uppercase !tracking-[0.16em] !text-white"
+    class="rounded-none! bg-[#111111]! px-6! text-xs! font-bold! uppercase! tracking-[0.16em]! text-white!"
     href="/quote"
   >
     Request a Quote

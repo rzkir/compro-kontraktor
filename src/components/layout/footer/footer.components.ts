@@ -17,10 +17,10 @@ export class FooterComponent {
     { label: 'Careers', href: '/#careers' },
   ];
   protected readonly serviceLinks = [
-    { label: 'Equipment Rental', href: '/services' },
-    { label: 'Construction', href: '/services' },
-    { label: 'Earthmoving', href: '/services' },
-    { label: 'Mining Support', href: '/services' },
+    { label: 'Equipment Rental', href: '/services/equipment-rental' },
+    { label: 'Construction', href: '/services/construction' },
+    { label: 'Earthmoving', href: '/services/earthmoving' },
+    { label: 'Mining Support', href: '/services/mining' },
   ];
   protected readonly socialLinks = [
     { label: 'LinkedIn', icon: 'business', href: '#' },

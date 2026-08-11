@@ -72,7 +72,9 @@
                 class="group flex items-center gap-4 bg-[#111111] px-12 py-6 text-sm font-extrabold uppercase tracking-widest text-white transition-all hover:bg-[#f5b700] hover:text-black"
               >
                 Send Message
-                <mat-icon class="transition-transform group-hover:translate-x-2">arrow_forward</mat-icon>
+                <mat-icon class="transition-transform group-hover:translate-x-2"
+                  >arrow_forward</mat-icon
+                >
               </button>
             </form>
           </div>
@@ -80,13 +82,15 @@
           <div class="reveal-on-scroll visible lg:col-span-5">
             <div class="h-full border border-black/5 bg-[#f5f5f3] p-12 lg:p-16">
               <div class="mb-16">
-                <h3 class="mb-10 border-b border-black/10 pb-4 text-xs font-bold uppercase tracking-[0.2em]">
+                <h3
+                  class="mb-10 border-b border-black/10 pb-4 text-xs font-bold uppercase tracking-[0.2em]"
+                >
                   Headquarters
                 </h3>
                 <div class="space-y-8">
                   @for (detail of headquarters; track detail.label) {
                     <div class="flex gap-6">
-                      <mat-icon class="!text-2xl text-[#f5b700]">{{ detail.icon }}</mat-icon>
+                      <mat-icon class="text-2xl! text-[#f5b700]">{{ detail.icon }}</mat-icon>
                       <div>
                         <span class="mb-1 block text-sm font-bold uppercase tracking-tight">{{
                           detail.label
@@ -160,7 +164,7 @@
       </div>
     </section>
 
-    <section class="relative h-[500px] border-y border-black/5 grayscale">
+    <section class="relative h-125 border-y border-black/5 grayscale">
       <iframe
         [src]="mapEmbedUrl"
         width="100%"
